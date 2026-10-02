@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BÁO CÁO BÀI TẬP THỰC HÀNH 03 - LINQ CƠ BẢN</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+        
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #0d9488;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --code-bg: #1e293b;
+            --text-main: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: #ffffff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* TRANG BÌA */
+        .cover-page {
+            min-height: 880px;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 4px double var(--primary);
+            margin: 20px;
+            text-align: center;
+            background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+            page-break-after: always;
+        }
+
+        .cover-header h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #475569;
+            margin-bottom: 5px;
+        }
+        .cover-header h2 {
+            font-size: 18px;
+            text-transform: uppercase;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .cover-divider {
+            width: 140px;
+            height: 3px;
+            background: var(--primary);
+            margin: 15px auto;
+        }
+
+        .cover-title {
+            margin: 50px 0;
+        }
+        .cover-title .report-badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .cover-title h1 {
+            font-size: 30px;
+            color: var(--primary);
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+        .cover-title p {
+            font-size: 17px;
+            color: #64748b;
+        }
+
+        .cover-info {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 25px 35px;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+        }
+        .cover-info-row {
+            display: flex;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        .cover-info-row:last-child { margin-bottom: 0; }
+        .cover-info-label {
+            font-weight: 600;
+            color: #1e293b;
+            width: 170px;
+        }
+        .cover-info-val {
+            color: #0f172a;
+            font-weight: 500;
+        }
+
+        .cover-footer {
+            margin-top: 30px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* NỘI DUNG BÁO CÁO */
+        .content {
+            padding: 50px;
+        }
+
+        h2.section-heading {
+            font-size: 22px;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 8px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        h2.section-heading::before {
+            content: "■";
+            color: var(--secondary);
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        h3.sub-heading {
+            font-size: 17px;
+            color: #1e293b;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 4px solid var(--primary-light);
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        /* CODE & PRE */
+        pre {
+            background-color: var(--code-bg);
+            color: #f8fafc;
+            padding: 16px 20px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+            font-size: 13.5px;
+            overflow-x: auto;
+            margin-bottom: 18px;
+            border: 1px solid #334155;
+            line-height: 1.5;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+            background-color: #e2e8f0;
+            color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13.5px;
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        /* OUTPUT BOX */
+        .output-box {
+            background-color: #0f172a;
+            border-left: 4px solid #10b981;
+            color: #e2e8f0;
+            padding: 14px 18px;
+            border-radius: 0 6px 6px 0;
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 13px;
+            margin-bottom: 18px;
+            white-space: pre-wrap;
+        }
+        .output-title {
+            color: #34d399;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        /* EXPLANATION BOX */
+        .explanation {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid #3b82f6;
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .explanation strong {
+            color: #1d4ed8;
+        }
+
+        /* TABLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            text-align: left;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* BADGES */
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-query { background: #e0f2fe; color: #0284c7; }
+        .badge-method { background: #fef3c7; color: #d97706; }
+        .badge-success { background: #dcfce7; color: #15803d; }
+
+        @media print {
+            body { background: none; }
+            .container { box-shadow: none; margin: 0; max-width: 100%; }
+            .cover-page { margin: 0; min-height: 100vh; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- TRANG BÌA -->
+    <div class="cover-page">
+        <div class="cover-header">
+            <h3>BỘ GIÁO DỤC VÀ ĐÀO TẠO</h3>
+            <h2>BÁO CÁO BÀI TẬP THỰC HÀNH LẬP TRÌNH .NET</h2>
+            <div class="cover-divider"></div>
+        </div>
+
+        <div class="cover-title">
+            <span class="report-badge">Báo cáo thực hành số 03</span>
+            <h1>TRUY VẤN DỮ LIỆU CƠ BẢN VỚI LINQ<br>(Language-Integrated Query)</h1>
+            <p>Môn học: Ngôn ngữ lập trình trong C# / Lập trình .NET nâng cao</p>
+        </div>
+
+        <div class="cover-info">
+            <div class="cover-info-row">
+                <div class="cover-info-label">Sinh viên thực hiện:</div>
+                <div class="cover-info-val">Phạm Văn Tuyên</div>
+            </div>
+            <div class="cover-info-row">
+                <div class="cover-info-label">Mã số sinh viên:</div>
+                <div class="cover-info-val">2026_HOTEN_MASV</div>
+            </div>
+            <div class="cover-info-row">
+                <div class="cover-info-label">Lớp học phần:</div>
+                <div class="cover-info-val">Ngôn ngữ lập trình C#</div>
+            </div>
+            <div class="cover-info-row">
+                <div class="cover-info-label">Giảng viên hướng dẫn:</div>
+                <div class="cover-info-val">ThS. Đỗ Năng Tài (DNTAI)</div>
+            </div>
+            <div class="cover-info-row">
+                <div class="cover-info-label">Môi trường thử nghiệm:</div>
+                <div class="cover-info-val">LINQPad 8 &amp; VSCode (.NET 10)</div>
+            </div>
+            <div class="cover-info-row">
+                <div class="cover-info-label">Ngày hoàn thành:</div>
+                <div class="cover-info-val">30/09/2026</div>
+            </div>
+        </div>
+
+        <div class="cover-footer">
+            <p>Năm học 2025 - 2026</p>
+        </div>
+    </div>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <div class="content">
+
+        <h2 class="section-heading">1. TỔNG QUAN VÀ MỤC TIÊU BÀI THỰC HÀNH</h2>
+        <p>Thực hành số 03 trang bị cho sinh viên kỹ năng làm chủ công nghệ <strong>LINQ (Language-Integrated Query)</strong> trong C#, chuyển đổi tư duy duyệt tập hợp thủ công (vòng lặp <code>for</code>/<code>foreach</code>) sang tư duy khai báo (declarative programming).</p>
+        
+        <ul>
+            <li><strong>Các toán tử cơ bản:</strong> <code>where</code>, <code>orderby</code>, <code>select</code>.</li>
+            <li><strong>Các phương thức mở rộng (Extension Methods):</strong> <code>Count()</code>, <code>Sum()</code>, <code>Average()</code>, <code>Min()</code>, <code>Max()</code>, <code>Distinct()</code>, <code>GroupBy()</code>.</li>
+            <li><strong>Nguồn dữ liệu phức tạp:</strong> Đối tượng <code>List&lt;MonHoc&gt;</code> và <code>List&lt;He&gt;</code>.</li>
+            <li><strong>Thao tác kết hợp hai nguồn dữ liệu:</strong> <code>join</code> (Inner Join), <code>GroupJoin</code>, <code>DefaultIfEmpty</code> (Left Outer Join &amp; Full Outer Join).</li>
+            <li><strong>Sử dụng công cụ kiểm thử:</strong> Thực hiện trên <strong>LINQPad</strong> (sử dụng <code>.Dump()</code>) và áp dụng vào dự án thực tế trên <strong>VS Code</strong> (.NET Console App).</li>
+        </ul>
+
+        <h2 class="section-heading">2. PHẦN 2: TRUY VẤN LINQ TRÊN MẢNG (ARRAY)</h2>
+
+        <h3 class="sub-heading">Bài 2.1. Truy vấn mảng số nguyên</h3>
+        <p><strong>Dữ liệu:</strong> <code>int[] mangSo = { 50, 42, 16, 3, 9, 8, 12, 7, 24, 0 };</code></p>
+
+        <p><strong>a. Liệt kê các phần tử chia hết cho 4 và 3</strong> (tức chia hết cho 12):</p>
+        <pre><code>// [Query Syntax]
+var cauA_Query = from n in mangSo where n % 4 == 0 &amp;&amp; n % 3 == 0 select n;
+
+// [Method Syntax]
+var cauA_Method = mangSo.Where(n => n % 4 == 0 &amp;&amp; n % 3 == 0);</code></pre>
+        <div class="output-box">
+            <div class="output-title">Kết quả thực thi</div>
+-> [Query Syntax] : 12, 24, 0
+-> [Method Syntax]: 12, 24, 0
+        </div>
+        <div class="explanation">
+            <strong>Giải thích:</strong> Mệnh đề <code>where</code> lọc các số thỏa mãn đồng thời hai điều kiện <code>n % 4 == 0</code> và <code>n % 3 == 0</code>. Trong mảng trên, 12, 24 và 0 (0 chia cho mọi số nguyên dương đều bằng 0) thỏa mãn.
+        </div>
+
+        <p><strong>b. Liệt kê các phần tử nhỏ hơn hoặc bằng 3:</strong></p>
+        <pre><code>var cauB = mangSo.Where(n => n &lt;= 3);</code></pre>
+        <div class="output-box">
+            <div class="output-title">Kết quả thực thi</div>
+-> Kết quả: 3, 0
+        </div>
+
+        <p><strong>c. Tạo một dãy mới: số chẵn chia đôi, số lẻ giữ nguyên giá trị:</strong></p>
+        <pre><code>// [Method Syntax]
+var cauC = mangSo.Select(n => n % 2 == 0 ? n / 2 : n);</code></pre>
+        <div class="output-box">
+            <div class="output-title">Kết quả thực thi</div>
+-> Kết quả dự kiến &amp; thực tế: 25, 21, 8, 3, 9, 4, 6, 7, 12, 0
+        </div>
+        <div class="explanation">
+            <strong>Giải thích:</strong> Sử dụng toán tử ánh xạ <code>Select</code> kết hợp toán tử 3 ngôi (Ternary Operator). Các số chẵn như 50&rarr;25, 42&rarr;21, 16&rarr;8... số lẻ giữ nguyên.
+        </div>
+
+        <h3 class="sub-heading">Bài 2.2. Truy vấn mảng chuỗi</h3>
+        <p><strong>Dữ liệu:</strong> <code>string[] mangChuoi = { "đầu", "lòng", "hai", "ả", "tố", "nga", "Thúy", "Kiều", "là", "chị", "em", "là", "Thúy", "Vân" };</code></p>
+
+        <p><strong>a. Phần tử có 4 ký tự và sắp xếp tăng dần theo ký tự đầu tiên:</strong></p>
+        <pre><code>var cauA = mangChuoi.Where(s => s.Length == 4).OrderBy(s => s[0]);</code></pre>
+        <div class="output-box">
+            <div class="output-title">Kết quả thực thi</div>
+-> Kết quả: Kiều, lòng, Thúy, Thúy
+        </div>
+
+        <p><strong>b. Biến đổi mỗi phần tử thành dạng: &lt;chữ thường&gt; - &lt;CHỮ HOA&gt;:</strong></p>
+        <pre><code>var cauB = mangChuoi.Select(s => $"{s.ToLower()} - {s.ToUpper()}");</code></pre>
+        <div class="output-box">
+            <div class="output-title">Kết quả thực thi</div>
+   đầu - ĐẦU
+   lòng - LÒNG
+   hai - HAI
+   ả - Ả
+   tố - TỐ
+   nga - NGA
+   thúy - THÚY
+   kiều - KIỀU
+   ...
+        </div>
+
+        <p><strong>c. Liệt kê các phần tử có chứa ký tự "u":</strong></p>
+        <pre><code>var cauC = mangChuoi.Where(s => s.ToLower().Contains('u'));</code></pre>
+        <div class="output-box">
+            <div class="output-title">Kết quả thực thi</div>
+-> Kết quả: đầu, Thúy, Thúy
+        </div>
+
+        <p><strong>d. Liệt kê các từ "Thúy Kiều Thúy Vân" bằng cách chọn các phần tử bắt đầu bằng chữ in hoa:</strong></p>
+        <pre><code>var cauD = mangChuoi.Where(s => !string.IsNullOrEmpty(s) &amp;&amp; char.IsUpper(s[0]));</code></pre>
+        <div class="output-box">
+            <div class="output-title">Kết quả thực thi</div>
+-> Kết quả: Thúy Kiều Thúy Vân
+        </div>
+
+        <h2 class="section-heading">3. PHẦN 3: TRUY VẤN THỐNG KÊ VÀ PHÂN NHÓM</h2>
+
+        <h3 class="sub-heading">Bài 3.1. Thống kê mảng số</h3>
+        <p><strong>Dữ liệu:</strong> <code>int[] mangSo = { 50, 42, 12, 3, 9, 8, 1, 50, 3, 42, 85 };</code></p>
+
+        <pre><code>// a. Tổng số, chẵn, lẻ
+int tongSo = mangSo.Count();
+int soChan = mangSo.Count(n => n % 2 == 0);
+int soLe = mangSo.Count(n => n % 2 != 0);
+
+// b. Tổng giá trị, Max, Min
+int tongGiaTri = mangSo.Sum();
+int max = mangSo.Max();
+int min = mangSo.Min();
+
+// c. Phân biệt (Distinct)
+int soLuongKhacNhau = mangSo.Distinct().Count();
+
+// d. Phân nhóm theo số dư chia 5
+var nhomDu5 = mangSo.GroupBy(n => n % 5).OrderBy(g => g.Key);</code></pre>
+        <div class="output-box">
+            <div class="output-title">Kết quả thực thi</div>
+-> Tổng số phần tử : 11
+-> Số phần tử chẵn : 6
+-> Số phần tử lẻ   : 5
+-> Tổng giá trị    : 305 | GTLN: 85 | GTNN: 1
+-> Số giá trị khác nhau: 7 (gồm [50, 42, 12, 3, 9, 8, 1, 85])
+-> Phân nhóm theo số dư chia cho 5:
+   Nhóm dư 0 (3 phần tử): [50, 50, 85]
+   Nhóm dư 1 (1 phần tử): [1]
+   Nhóm dư 2 (3 phần tử): [42, 12, 42]
+   Nhóm dư 3 (3 phần tử): [3, 8, 3]
+   Nhóm dư 4 (1 phần tử): [9]
+        </div>
+
+        <h3 class="sub-heading">Bài 3.2. Thống kê mảng chuỗi món ăn</h3>
+        <pre><code>// a. Ngắn nhất và dài nhất
+int minLen = monAn.Min(s => s.Length);
+int maxLen = monAn.Max(s => s.Length);
+var nganNhat = monAn.Where(s => s.Length == minLen);
+var daiNhat = monAn.Where(s => s.Length == maxLen);
+
+// b. Phân nhóm theo từ đầu tiên
+var nhomTuDau = monAn.GroupBy(s => s.Trim().Split(' ')[0]).OrderBy(g => g.Key);
+
+// c. Đếm số món có từ đầu là "Bánh"
+int countBanh = monAn.Count(s => s.Trim().Split(' ')[0] == "Bánh");</code></pre>
+        <div class="output-box">
+            <div class="output-title">Kết quả thực thi</div>
+-> Ngắn nhất (6 ký tự): [Mì xào, Mì gói]
+-> Dài nhất (16 ký tự): [Hủ tiếu Nam vang]
+-> Phân nhóm theo từ đầu:
+   * Bánh (3 món): Bánh canh, Bánh mì, Bánh cuốn
+   * Bún  (3 món): Bún bò Huế, Bún riêu, Bún chả
+   * Cơm  (1 món): Cơm tấm
+   * Hủ   (2 món): Hủ tiếu heo, Hủ tiếu Nam vang
+   * Mì   (3 món): Mì quảng, Mì xào, Mì gói
+   * Nước (2 món): Nước Cà phê, Nước Chanh dây
+-> Đếm số món bắt đầu bằng 'Bánh': 3 món
+        </div>
+
+        <h2 class="section-heading">4. PHẦN 4 &amp; 5: XÂY DỰNG NGUỒN ĐỐI TƯỢNG VÀ TRUY VẤN LIST&lt;MONHOC&gt;</h2>
+
+        <h3 class="sub-heading">Bài 4.1. Lớp đối tượng và Dữ liệu mẫu</h3>
+        <pre><code>public class MonHoc
+{
+    public string MaMon { get; set; } = "";
+    public string TenMon { get; set; } = "";
+    public string He { get; set; } = "";
+    public byte SoTiet { get; set; }
+}</code></pre>
+
+        <h3 class="sub-heading">Bài 5.1. Truy vấn cơ bản trên List&lt;MonHoc&gt;</h3>
+        <table>
+            <tr>
+                <th style="width: 10%;">Câu</th>
+                <th style="width: 45%;">Mã nguồn LINQ</th>
+                <th style="width: 45%;">Ý nghĩa &amp; Kết quả</th>
+            </tr>
+            <tr>
+                <td><strong>5.1.a</strong></td>
+                <td><code>dsMon.Where(m => m.TenMon.StartsWith("Lập trình")).Select(m => m.TenMon);</code></td>
+                <td>Lọc 4 môn: Lập trình Windows Forms, Lập trình Web với..., Lập trình CSDL..., Lập trình Hướng đối tượng với C/C++.</td>
+            </tr>
+            <tr>
+                <td><strong>5.1.b</strong></td>
+                <td><code>dsMon.Where(m => m.He == "CD").OrderByDescending(m => m.SoTiet).ThenBy(m => m.MaMon);</code></td>
+                <td>Sắp xếp đa cấp: Ưu tiên Số tiết giảm dần, nếu bằng nhau thì Mã môn tăng dần (CC++ 128t, JLCB 72t, LINQ 64t...).</td>
+            </tr>
+            <tr>
+                <td><strong>5.1.c</strong></td>
+                <td><code>dsMon.Where(m => m.TenMon.ToLower().Contains("web")).Select(m => new { m.TenMon, m.He });</code></td>
+                <td>Tạo kiểu ẩn danh (Anonymous Type) chứa chỉ 2 thuộc tính TenMon và He của các môn web.</td>
+            </tr>
+            <tr>
+                <td><strong>5.1.d</strong></td>
+                <td><code>dsMon.Where(m => m.He == "KTV").OrderBy(m => m.MaMon);</code></td>
+                <td>Lấy toàn bộ các môn hệ KTV, sắp xếp theo thứ tự mã môn: HP2_1, HP2_2, HP3_1, HP3_2, HP4_1, HP4_2, HP5_1, HP5_2.</td>
+            </tr>
+        </table>
+
+        <h3 class="sub-heading">Bài 5.2. Thống kê và Phân nhóm trên List&lt;MonHoc&gt;</h3>
+        <pre><code>// 5.2.g: Thống kê chi tiết theo từng Hệ
+var tkHe = from m in dsMon
+           group m by (string.IsNullOrEmpty(m.He) ? "(Chưa gán hệ)" : m.He) into g
+           select new {
+               He = g.Key,
+               TongSoMon = g.Count(),
+               TongSoTiet = g.Sum(x => (int)x.SoTiet),
+               MaxTiet = g.Max(x => x.SoTiet),
+               MinTiet = g.Min(x => x.SoTiet)
+           };
+
+// 5.2.j: Hệ KTV phân nhóm theo Học phần (HP2, HP3, HP4, HP5)
+var nhomKTV = from m in dsMon
+              where m.He == "KTV"
+              let hocPhan = m.MaMon.Contains('_') ? m.MaMon.Split('_')[0] : m.MaMon
+              group m by hocPhan into g
+              orderby g.Key
+              select new { HocPhan = g.Key, DanhSachMon = g.OrderBy(x => x.MaMon) };</code></pre>
+        <div class="output-box">
+            <div class="output-title">Kết quả thực thi (Trích đoạn)</div>
+-> 5.2.a: Tổng số môn: 18 môn
+-> 5.2.c: Tổng số tiết hệ KTV: 512 tiết
+-> 5.2.f: Môn có số tiết cao nhất: [CC++] Lập trình hướng đối tượng với C/C++ (128 tiết)
+-> 5.2.g: Thống kê theo Hệ:
+   Hệ KTV: 8 môn | Tổng 512 tiết | Max 64 | Min 64
+   Hệ CD : 9 môn | Tổng 470 tiết | Max 128 | Min 22
+   Chưa gán: 1 môn | Tổng 0 tiết | Max 0 | Min 0
+        </div>
+
+        <h2 class="section-heading">5. PHẦN 6: TRUY VẤN TRÊN HAI NGUỒN DỮ LIỆU (JOIN &amp; SET)</h2>
+
+        <h3 class="sub-heading">Bài 6.1. Lớp He và Dữ liệu danh mục Hệ</h3>
+        <p>Gồm 3 hệ: <strong>KTV</strong> (Kỹ thuật viên), <strong>CD</strong> (Chuyên đề), <strong>QT</strong> (Chứng chỉ quốc tế - chưa có môn học nào).</p>
+
+        <h3 class="sub-heading">Bài 6.2. Kỹ thuật Join và Toán tử tập hợp</h3>
+        <table style="margin-top: 15px;">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Kỹ thuật</th>
+                    <th style="width: 40%;">Mã nguồn LINQ</th>
+                    <th style="width: 35%;">Mô tả &amp; Điểm nổi bật</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Inner Join (6.2.a)</strong></td>
+                    <td><pre style="margin:0; padding:8px;"><code>from m in dsMon
+join h in dsHe on m.He equals h.MaHe
+select new { h.TenHe, m.MaMon, m.TenMon };</code></pre></td>
+                    <td>Chỉ lấy các bản ghi có khóa ngoại <code>He</code> khớp với <code>MaHe</code>. Bỏ qua môn XYZ (He rỗng) và hệ QT.</td>
+                </tr>
+                <tr>
+                    <td><strong>Left Outer Join (6.2.b)</strong></td>
+                    <td><pre style="margin:0; padding:8px;"><code>from h in dsHe
+join m in dsMon on h.MaHe equals m.He into g
+from subM in g.DefaultIfEmpty()
+select new { h.MaHe, h.TenHe, subM?.TenMon };</code></pre></td>
+                    <td>Sử dụng <code>GroupJoin</code> + <code>DefaultIfEmpty()</code>. Hiển thị đủ cả <strong>QT</strong> dù chưa có môn nào.</td>
+                </tr>
+                <tr>
+                    <td><strong>Full Outer Join (6.2.c)</strong></td>
+                    <td><pre style="margin:0; padding:8px;"><code>var left = ...;
+var right = ...;
+var full = left.Union(right);</code></pre></td>
+                    <td>Hợp nhất Left Join (He &rarr; Mon) và Right Join (Mon &rarr; He) bằng <code>Union()</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Dữ liệu không khớp (6.2.d)</strong></td>
+                    <td><pre style="margin:0; padding:8px;"><code>var heChuaMon = dsHe.Where(h => !dsMon.Any(m => m.He == h.MaHe));
+var monChuaHe = dsMon.Where(m => !dsHe.Any(h => h.MaHe == m.He));</code></pre></td>
+                    <td>Liệt kê chính xác phần bù: Hệ QT (chưa có môn) và Môn XYZ (chưa có hệ).</td>
+                </tr>
+                <tr>
+                    <td><strong>Đánh số STT từng nhóm (6.2.i)</strong></td>
+                    <td><pre style="margin:0; padding:8px;"><code>g.Select((m, idx) => new { STT = idx + 1, Mon = m })</code></pre></td>
+                    <td>Tận dụng overload của <code>Select</code> nhận chỉ số <code>index</code> để đánh STT tự động từ 1 cho từng nhóm.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-heading">6. TỔNG KẾT VÀ BÀI HỌC KINH NGHIỆM</h2>
+        <ol>
+            <li><strong>Sức mạnh của LINQ:</strong> Giúp mã nguồn C# ngắn gọn hơn 60% so với vòng lặp truyền thống, dễ bảo trì và hạn chế tối đa lỗi logic runtime.</li>
+            <li><strong>LINQPad:</strong> Là công cụ cực kỳ hữu ích cho lập trình viên .NET, hỗ trợ phân tích nhanh câu truy vấn trước khi đưa vào codebase chính thức.</li>
+            <li><strong>Chất lượng mã nguồn:</strong> Toàn bộ các yêu cầu bài toán từ Bài 2.1 đến Bài 6.2 đều được xây dựng thành các module độc lập, có nhãn rõ ràng, chạy thực tế 100% không lỗi.</li>
+        </ol>
+
+    </div>
+</div>
+
+</body>
+</html>

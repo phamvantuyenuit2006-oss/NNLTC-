@@ -1,8 +1,23 @@
 <Solution>
-  <Project Path="Buoi01Prj/Buoi01Prj.csproj" />
-  <Project Path="MyLib.Tests/MyLib.Tests.csproj" />
-  <Project Path="MyLib/MyLib.csproj" />
-  <Project Path="NNLTC.csproj" />
-  <Project Path="ThucHanh02.Tests/ThucHanh02.Tests.csproj" />
-  <Project Path="ThucHanh02/ThucHanh02.csproj" />
+  <Folder Name="/Buoi01_ClassLibrary_UnitTest/">
+    <Project Path="Buoi01_ClassLibrary_UnitTest/Buoi01Prj/Buoi01Prj.csproj" />
+    <Project Path="Buoi01_ClassLibrary_UnitTest/MyLib.Tests/MyLib.Tests.csproj" />
+    <Project Path="Buoi01_ClassLibrary_UnitTest/MyLib/MyLib.csproj" />
+  </Folder>
+  <Folder Name="/Buoi01_NgonNguLapTrinhCSharp/">
+    <Project Path="Buoi01_NgonNguLapTrinhCSharp/NNLTC.csproj" />
+  </Folder>
+  <Folder Name="/Buoi02_LapTrinhHuongDoiTuong/">
+    <Project Path="Buoi02_LapTrinhHuongDoiTuong/ThucHanh02.Tests/ThucHanh02.Tests.csproj" />
+    <Project Path="Buoi02_LapTrinhHuongDoiTuong/ThucHanh02/ThucHanh02.csproj" />
+  </Folder>
+  <Folder Name="/Buoi02_LapTrinhHuongDoiTuong/Demo_GenericComparable.Tests/">
+    <Project Path="Buoi02_LapTrinhHuongDoiTuong/Demo_GenericComparable.Tests/GenericSortSearch.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Buoi02_LapTrinhHuongDoiTuong/Demo_GenericComparable/">
+    <Project Path="Buoi02_LapTrinhHuongDoiTuong/Demo_GenericComparable/GenericSortSearch.csproj" />
+  </Folder>
+  <Folder Name="/Buoi03_LINQCoBan/">
+    <Project Path="Buoi03_LINQCoBan/BaiThucHanhLINQ/BaiThucHanhLINQ.csproj" />
+  </Folder>
 </Solution>

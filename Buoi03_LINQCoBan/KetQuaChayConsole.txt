@@ -1,0 +1,405 @@
+﻿================================================================================
+          BÁO CÁO THỰC HÀNH 03: TRUY VẤN DỮ LIỆU VỚI LINQ CƠ BẢN                
+          Sinh viên: Phạm Văn Tuyên                                             
+          Ngôn ngữ lập trình trong C# (.NET 10 / C# 14)                         
+================================================================================
+
+================================================================================
+                   BÀI 2.1: TRUY VẤN MẢNG SỐ NGUYÊN                             
+================================================================================
+Mảng số ban đầu: [50, 42, 16, 3, 9, 8, 12, 7, 24, 0]
+
+--- Câu a: Các phần tử chia hết cho 4 và 3 ---
+-> [Query Syntax] : 12, 24, 0
+-> [Method Syntax]: 12, 24, 0
+
+--- Câu b: Các phần tử nhỏ hơn hoặc bằng 3 ---
+-> [Query Syntax] : 3, 0
+-> [Method Syntax]: 3, 0
+
+--- Câu c: Dãy mới (chẵn chia đôi, lẻ giữ nguyên) ---
+-> [Query Syntax] : 25, 21, 8, 3, 9, 4, 6, 7, 12, 0
+-> [Method Syntax]: 25, 21, 8, 3, 9, 4, 6, 7, 12, 0
+
+================================================================================
+                    BÀI 2.2: TRUY VẤN MẢNG CHUỖI                                
+================================================================================
+Mảng chuỗi ban đầu: [đầu, lòng, hai, ả, tố, nga, Thúy, Kiều, là, chị, em, là, Thúy, Vân]
+
+--- Câu a: Phần tử có 4 ký tự, sắp xếp tăng dần theo ký tự đầu tiên ---
+-> [Query Syntax] : Kiều, Thúy, Thúy, lòng
+-> [Method Syntax]: Kiều, Thúy, Thúy, lòng
+
+--- Câu b: Biến đổi dạng <chữ thường> - <CHỮ HOA> ---
+-> [Query Syntax]:
+   đầu - ĐẦU
+   lòng - LÒNG
+   hai - HAI
+   ả - Ả
+   tố - TỐ
+   nga - NGA
+   thúy - THÚY
+   kiều - KIỀU
+   là - LÀ
+   chị - CHỊ
+   em - EM
+   là - LÀ
+   thúy - THÚY
+   vân - VÂN
+
+--- Câu c: Liệt kê các phần tử có chứa ký tự 'u' ---
+-> [Query Syntax] : đầu, Kiều
+-> [Method Syntax]: đầu, Kiều
+
+--- Câu d: Các phần tử bắt đầu bằng chữ in hoa ---
+-> [Query Syntax] : Thúy Kiều Thúy Vân
+-> [Method Syntax]: Thúy Kiều Thúy Vân
+
+================================================================================
+                 BÀI 3.1: THỐNG KÊ VÀ PHÂN NHÓM MẢNG SỐ                         
+================================================================================
+Mảng số ban đầu: [50, 42, 12, 3, 9, 8, 1, 50, 3, 42, 85]
+
+--- Câu a: Tổng số phần tử, số phần tử chẵn, số phần tử lẻ ---
+-> Tổng số phần tử : 11
+-> Số phần tử chẵn : 6
+-> Số phần tử lẻ   : 5
+
+--- Câu b: Tổng giá trị, GTLN và GTNN ---
+-> Tổng giá trị      : 305
+-> Giá trị lớn nhất  : 85
+-> Giá trị nhỏ nhất  : 1
+
+--- Câu c: Số lượng giá trị khác nhau (Distinct) ---
+-> Các giá trị phân biệt: [50, 42, 12, 3, 9, 8, 1, 85]
+-> Số giá trị khác nhau : 8
+
+--- Câu d: Phân nhóm các phần tử theo số dư khi chia cho 5 ---
+-> [Kết quả phân nhóm]:
+   Nhóm dư 0 (3 phần tử): [50, 50, 85]
+   Nhóm dư 1 (1 phần tử): [1]
+   Nhóm dư 2 (3 phần tử): [42, 12, 42]
+   Nhóm dư 3 (3 phần tử): [3, 8, 3]
+   Nhóm dư 4 (1 phần tử): [9]
+
+================================================================================
+                BÀI 3.2: THỐNG KÊ VÀ PHÂN NHÓM MẢNG CHUỖI                       
+================================================================================
+Danh sách món ăn ban đầu:
+  Bún bò Huế
+  Hủ tiếu heo
+  Bánh canh
+  Bánh mì
+  Nước Cà phê
+  Mì quảng
+  Cơm tấm
+  Nước Chanh dây
+  Mì xào
+  Bún riêu
+  Bánh cuốn
+  Mì gói
+  Bún chả
+  Hủ tiếu Nam vang
+
+--- Câu a: Phần tử có chiều dài ngắn nhất và dài nhất ---
+-> Chiều dài ngắn nhất (6 ký tự): [Mì xào, Mì gói]
+-> Chiều dài dài nhất  (16 ký tự): [Hủ tiếu Nam vang]
+
+--- Câu b: Phân nhóm theo từ đầu tiên của tên món ---
+-> [Kết quả phân nhóm theo từ đầu]:
+   * Nhóm [Bánh] (3 món): Bánh canh, Bánh mì, Bánh cuốn
+   * Nhóm [Bún] (3 món): Bún bò Huế, Bún riêu, Bún chả
+   * Nhóm [Cơm] (1 món): Cơm tấm
+   * Nhóm [Hủ] (2 món): Hủ tiếu heo, Hủ tiếu Nam vang
+   * Nhóm [Mì] (3 món): Mì quảng, Mì xào, Mì gói
+   * Nhóm [Nước] (2 món): Nước Cà phê, Nước Chanh dây
+
+--- Câu c: Đếm số phần tử có từ đầu tiên là 'Bánh' ---
+-> [Query Syntax] : 3 món
+-> [Method Syntax]: 3 món
+
+================================================================================
+               BÀI 5.1: TRUY VẤN CƠ BẢN TRÊN LIST<MONHOC>                       
+================================================================================
+--- Câu a: Tên các môn học bắt đầu bằng 'Lập trình' ---
+-> [Danh sách tên môn]:
+   - Lập trình Windows Forms
+   - Lập trình Web với HTML, CSS và JavaScript
+   - Lập trình CSDL SQL Server căn bản
+   - Lập trình CSDL SQL Server nâng cao
+   - Lập trình hướng đối tượng với C/C++
+
+--- Câu b: Môn thuộc hệ 'CD', sắp xếp Số tiết giảm dần rồi Mã môn tăng dần ---
+-> [Kết quả]:
+   [CC++  ] Lập trình hướng đối tượng với C/C++        | Hệ: CD   | Số tiết: 128
+   [JLCB  ] Joomla cơ bản                              | Hệ: CD   | Số tiết:  72
+   [LINQ  ] Language-Integrated Query                  | Hệ: CD   | Số tiết:  64
+   [DAWEB ] Đồ án thực tế Web với ASP.NET              | Hệ: CD   | Số tiết:  40
+   [DAWIN ] Đồ án thực tế Windows Forms                | Hệ: CD   | Số tiết:  40
+   [BWEB  ] HTML, CSS và JavaScript                    | Hệ: CD   | Số tiết:  32
+   [CRYS  ] Crystal Report trong Visual Studio         | Hệ: CD   | Số tiết:  32
+   [XML   ] Công nghệ XML                              | Hệ: CD   | Số tiết:  32
+   [JQUE  ] JQuery                                     | Hệ: CD   | Số tiết:  22
+
+--- Câu c: Các môn có tên chứa từ 'web' (chỉ lấy Tên môn và Hệ) ---
+-> [Kết quả]:
+   Tên môn: Lập trình Web với HTML, CSS và JavaScript     | Hệ: KTV
+   Tên môn: Xây dựng ứng dụng Web với ASP.NET             | Hệ: KTV
+   Tên môn: Đồ án thực tế Web với ASP.NET                 | Hệ: CD
+
+--- Câu d: Môn thuộc hệ 'KTV', sắp xếp tăng dần theo Mã môn ---
+-> [Kết quả]:
+   [HP2_1 ] Nền tảng C#                                | Hệ: KTV  | Số tiết:  64
+   [HP2_2 ] Công nghệ ADO.NET                          | Hệ: KTV  | Số tiết:  64
+   [HP3_1 ] Lập trình Windows Forms                    | Hệ: KTV  | Số tiết:  64
+   [HP3_2 ] Xây dựng ứng dụng Windows Forms            | Hệ: KTV  | Số tiết:  64
+   [HP4_1 ] Lập trình Web với HTML, CSS và JavaScript  | Hệ: KTV  | Số tiết:  64
+   [HP4_2 ] Xây dựng ứng dụng Web với ASP.NET          | Hệ: KTV  | Số tiết:  64
+   [HP5_1 ] Lập trình CSDL SQL Server căn bản          | Hệ: KTV  | Số tiết:  64
+   [HP5_2 ] Lập trình CSDL SQL Server nâng cao         | Hệ: KTV  | Số tiết:  64
+
+================================================================================
+             BÀI 5.2: THỐNG KÊ VÀ PHÂN NHÓM TRÊN LIST<MONHOC>                   
+================================================================================
+--- Câu a: Tổng số môn hiện có ---
+-> Tổng số môn: 18
+
+--- Câu b: Số môn có tên bắt đầu bằng 'Lập trình' ---
+-> Số môn bắt đầu bằng 'Lập trình': 5
+
+--- Câu c: Tổng số tiết của hệ Kỹ thuật viên (KTV) ---
+-> Tổng số tiết hệ KTV: 512 tiết
+
+--- Câu d: Tổng số môn của mỗi hệ ---
+   Hệ: KTV            | Số lượng môn: 8
+   Hệ: CD             | Số lượng môn: 9
+   Hệ: (Chưa gán hệ)  | Số lượng môn: 1
+
+--- Câu e: Nhóm theo Số tiết, sắp xếp giảm dần theo Số tiết ---
+   Số tiết: 128 | Tổng số môn: 1
+   Số tiết:  72 | Tổng số môn: 1
+   Số tiết:  64 | Tổng số môn: 9
+   Số tiết:  40 | Tổng số môn: 2
+   Số tiết:  32 | Tổng số môn: 3
+   Số tiết:  22 | Tổng số môn: 1
+   Số tiết:   0 | Tổng số môn: 1
+
+--- Câu f: Thông tin môn học có số tiết cao nhất ---
+-> Số tiết cao nhất: 128 tiết
+   [CC++  ] Lập trình hướng đối tượng với C/C++        | Hệ: CD   | Số tiết: 128
+
+--- Câu g: Thống kê theo Hệ (Tổng môn, Tổng tiết, Max tiết, Min tiết) ---
+   Hệ: KTV            | Tổng môn:  8 | Tổng tiết: 512 | Max:  64 | Min:  64
+   Hệ: CD             | Tổng môn:  9 | Tổng tiết: 462 | Max: 128 | Min:  22
+   Hệ: (Chưa gán hệ)  | Tổng môn:  1 | Tổng tiết:   0 | Max:   0 | Min:   0
+
+--- Câu h: Liệt kê các môn học được phân nhóm theo Hệ ---
+
+  === HỆ: KTV (8 môn) ===
+     [HP2_1 ] Nền tảng C#                                | Hệ: KTV  | Số tiết:  64
+     [HP2_2 ] Công nghệ ADO.NET                          | Hệ: KTV  | Số tiết:  64
+     [HP3_1 ] Lập trình Windows Forms                    | Hệ: KTV  | Số tiết:  64
+     [HP3_2 ] Xây dựng ứng dụng Windows Forms            | Hệ: KTV  | Số tiết:  64
+     [HP4_1 ] Lập trình Web với HTML, CSS và JavaScript  | Hệ: KTV  | Số tiết:  64
+     [HP4_2 ] Xây dựng ứng dụng Web với ASP.NET          | Hệ: KTV  | Số tiết:  64
+     [HP5_1 ] Lập trình CSDL SQL Server căn bản          | Hệ: KTV  | Số tiết:  64
+     [HP5_2 ] Lập trình CSDL SQL Server nâng cao         | Hệ: KTV  | Số tiết:  64
+
+  === HỆ: CD (9 môn) ===
+     [JLCB  ] Joomla cơ bản                              | Hệ: CD   | Số tiết:  72
+     [LINQ  ] Language-Integrated Query                  | Hệ: CD   | Số tiết:  64
+     [DAWEB ] Đồ án thực tế Web với ASP.NET              | Hệ: CD   | Số tiết:  40
+     [DAWIN ] Đồ án thực tế Windows Forms                | Hệ: CD   | Số tiết:  40
+     [CC++  ] Lập trình hướng đối tượng với C/C++        | Hệ: CD   | Số tiết: 128
+     [JQUE  ] JQuery                                     | Hệ: CD   | Số tiết:  22
+     [XML   ] Công nghệ XML                              | Hệ: CD   | Số tiết:  32
+     [CRYS  ] Crystal Report trong Visual Studio         | Hệ: CD   | Số tiết:  32
+     [BWEB  ] HTML, CSS và JavaScript                    | Hệ: CD   | Số tiết:  32
+
+  === HỆ: (Chưa gán hệ) (1 môn) ===
+     [XYZ   ] Chưa đặt tên môn                           | Hệ: N/A  | Số tiết:   0
+
+--- Câu i: Liệt kê môn học phân nhóm theo Số tiết (tăng dần) ---
+
+  === SỐ TIẾT: 0 tiết (1 môn) ===
+     [XYZ   ] Chưa đặt tên môn                           | Hệ: N/A  | Số tiết:   0
+
+  === SỐ TIẾT: 22 tiết (1 môn) ===
+     [JQUE  ] JQuery                                     | Hệ: CD   | Số tiết:  22
+
+  === SỐ TIẾT: 32 tiết (3 môn) ===
+     [XML   ] Công nghệ XML                              | Hệ: CD   | Số tiết:  32
+     [CRYS  ] Crystal Report trong Visual Studio         | Hệ: CD   | Số tiết:  32
+     [BWEB  ] HTML, CSS và JavaScript                    | Hệ: CD   | Số tiết:  32
+
+  === SỐ TIẾT: 40 tiết (2 môn) ===
+     [DAWEB ] Đồ án thực tế Web với ASP.NET              | Hệ: CD   | Số tiết:  40
+     [DAWIN ] Đồ án thực tế Windows Forms                | Hệ: CD   | Số tiết:  40
+
+  === SỐ TIẾT: 64 tiết (9 môn) ===
+     [HP2_1 ] Nền tảng C#                                | Hệ: KTV  | Số tiết:  64
+     [HP2_2 ] Công nghệ ADO.NET                          | Hệ: KTV  | Số tiết:  64
+     [HP3_1 ] Lập trình Windows Forms                    | Hệ: KTV  | Số tiết:  64
+     [HP3_2 ] Xây dựng ứng dụng Windows Forms            | Hệ: KTV  | Số tiết:  64
+     [HP4_1 ] Lập trình Web với HTML, CSS và JavaScript  | Hệ: KTV  | Số tiết:  64
+     [HP4_2 ] Xây dựng ứng dụng Web với ASP.NET          | Hệ: KTV  | Số tiết:  64
+     [HP5_1 ] Lập trình CSDL SQL Server căn bản          | Hệ: KTV  | Số tiết:  64
+     [HP5_2 ] Lập trình CSDL SQL Server nâng cao         | Hệ: KTV  | Số tiết:  64
+     [LINQ  ] Language-Integrated Query                  | Hệ: CD   | Số tiết:  64
+
+  === SỐ TIẾT: 72 tiết (1 môn) ===
+     [JLCB  ] Joomla cơ bản                              | Hệ: CD   | Số tiết:  72
+
+  === SỐ TIẾT: 128 tiết (1 môn) ===
+     [CC++  ] Lập trình hướng đối tượng với C/C++        | Hệ: CD   | Số tiết: 128
+
+--- Câu j: Hệ KTV phân nhóm theo học phần (HP2, HP3, HP4, HP5) ---
+
+  === Học phần HP2 ===
+     [HP2_1 ] Nền tảng C#                                | Hệ: KTV  | Số tiết:  64
+     [HP2_2 ] Công nghệ ADO.NET                          | Hệ: KTV  | Số tiết:  64
+
+  === Học phần HP3 ===
+     [HP3_1 ] Lập trình Windows Forms                    | Hệ: KTV  | Số tiết:  64
+     [HP3_2 ] Xây dựng ứng dụng Windows Forms            | Hệ: KTV  | Số tiết:  64
+
+  === Học phần HP4 ===
+     [HP4_1 ] Lập trình Web với HTML, CSS và JavaScript  | Hệ: KTV  | Số tiết:  64
+     [HP4_2 ] Xây dựng ứng dụng Web với ASP.NET          | Hệ: KTV  | Số tiết:  64
+
+  === Học phần HP5 ===
+     [HP5_1 ] Lập trình CSDL SQL Server căn bản          | Hệ: KTV  | Số tiết:  64
+     [HP5_2 ] Lập trình CSDL SQL Server nâng cao         | Hệ: KTV  | Số tiết:  64
+
+--- Câu k: Phân nhóm theo Hệ cho các môn có Số tiết > 40, sắp xếp theo Mã môn ---
+
+  === HỆ: KTV ===
+     [HP2_1 ] Nền tảng C#                                | Hệ: KTV  | Số tiết:  64
+     [HP2_2 ] Công nghệ ADO.NET                          | Hệ: KTV  | Số tiết:  64
+     [HP3_1 ] Lập trình Windows Forms                    | Hệ: KTV  | Số tiết:  64
+     [HP3_2 ] Xây dựng ứng dụng Windows Forms            | Hệ: KTV  | Số tiết:  64
+     [HP4_1 ] Lập trình Web với HTML, CSS và JavaScript  | Hệ: KTV  | Số tiết:  64
+     [HP4_2 ] Xây dựng ứng dụng Web với ASP.NET          | Hệ: KTV  | Số tiết:  64
+     [HP5_1 ] Lập trình CSDL SQL Server căn bản          | Hệ: KTV  | Số tiết:  64
+     [HP5_2 ] Lập trình CSDL SQL Server nâng cao         | Hệ: KTV  | Số tiết:  64
+
+  === HỆ: CD ===
+     [CC++  ] Lập trình hướng đối tượng với C/C++        | Hệ: CD   | Số tiết: 128
+     [JLCB  ] Joomla cơ bản                              | Hệ: CD   | Số tiết:  72
+     [LINQ  ] Language-Integrated Query                  | Hệ: CD   | Số tiết:  64
+
+================================================================================
+             BÀI 6.2: JOIN VÀ CÁC TOÁN TỬ TẬP HỢP TRÊN HAI NGUỒN DỮ LIỆU        
+================================================================================
+--- Câu a: Dùng inner join liệt kê: Tên hệ, Mã môn, Tên môn ---
+   Hệ: Kỹ thuật viên        | [HP2_1 ] Nền tảng C#
+   Hệ: Kỹ thuật viên        | [HP2_2 ] Công nghệ ADO.NET
+   Hệ: Kỹ thuật viên        | [HP3_1 ] Lập trình Windows Forms
+   Hệ: Kỹ thuật viên        | [HP3_2 ] Xây dựng ứng dụng Windows Forms
+   Hệ: Kỹ thuật viên        | [HP4_1 ] Lập trình Web với HTML, CSS và JavaScript
+   Hệ: Kỹ thuật viên        | [HP4_2 ] Xây dựng ứng dụng Web với ASP.NET
+   Hệ: Kỹ thuật viên        | [HP5_1 ] Lập trình CSDL SQL Server căn bản
+   Hệ: Kỹ thuật viên        | [HP5_2 ] Lập trình CSDL SQL Server nâng cao
+   Hệ: Chuyên đề            | [JLCB  ] Joomla cơ bản
+   Hệ: Chuyên đề            | [LINQ  ] Language-Integrated Query
+   Hệ: Chuyên đề            | [DAWEB ] Đồ án thực tế Web với ASP.NET
+   Hệ: Chuyên đề            | [DAWIN ] Đồ án thực tế Windows Forms
+   Hệ: Chuyên đề            | [CC++  ] Lập trình hướng đối tượng với C/C++
+   Hệ: Chuyên đề            | [JQUE  ] JQuery
+   Hệ: Chuyên đề            | [XML   ] Công nghệ XML
+   Hệ: Chuyên đề            | [CRYS  ] Crystal Report trong Visual Studio
+   Hệ: Chuyên đề            | [BWEB  ] HTML, CSS và JavaScript
+
+--- Câu b: Liệt kê cả những hệ chưa có môn học (Left Outer Join) ---
+   [KTV ] Kỹ thuật viên        | Mã MH: HP2_1  | Tên MH: Nền tảng C#
+   [KTV ] Kỹ thuật viên        | Mã MH: HP2_2  | Tên MH: Công nghệ ADO.NET
+   [KTV ] Kỹ thuật viên        | Mã MH: HP3_1  | Tên MH: Lập trình Windows Forms
+   [KTV ] Kỹ thuật viên        | Mã MH: HP3_2  | Tên MH: Xây dựng ứng dụng Windows Forms
+   [KTV ] Kỹ thuật viên        | Mã MH: HP4_1  | Tên MH: Lập trình Web với HTML, CSS và JavaScript
+   [KTV ] Kỹ thuật viên        | Mã MH: HP4_2  | Tên MH: Xây dựng ứng dụng Web với ASP.NET
+   [KTV ] Kỹ thuật viên        | Mã MH: HP5_1  | Tên MH: Lập trình CSDL SQL Server căn bản
+   [KTV ] Kỹ thuật viên        | Mã MH: HP5_2  | Tên MH: Lập trình CSDL SQL Server nâng cao
+   [CD  ] Chuyên đề            | Mã MH: JLCB   | Tên MH: Joomla cơ bản
+   [CD  ] Chuyên đề            | Mã MH: LINQ   | Tên MH: Language-Integrated Query
+   [CD  ] Chuyên đề            | Mã MH: DAWEB  | Tên MH: Đồ án thực tế Web với ASP.NET
+   [CD  ] Chuyên đề            | Mã MH: DAWIN  | Tên MH: Đồ án thực tế Windows Forms
+   [CD  ] Chuyên đề            | Mã MH: CC++   | Tên MH: Lập trình hướng đối tượng với C/C++
+   [CD  ] Chuyên đề            | Mã MH: JQUE   | Tên MH: JQuery
+   [CD  ] Chuyên đề            | Mã MH: XML    | Tên MH: Công nghệ XML
+   [CD  ] Chuyên đề            | Mã MH: CRYS   | Tên MH: Crystal Report trong Visual Studio
+   [CD  ] Chuyên đề            | Mã MH: BWEB   | Tên MH: HTML, CSS và JavaScript
+   [QT  ] Chứng chỉ quốc tế    | Mã MH: (Chưa có môn) | Tên MH: (Chưa có môn học nào)
+
+--- Câu c: Liệt kê cả hệ chưa có môn và môn học chưa khai báo hệ (Full Outer Join) ---
+   Hệ: [KTV     ] Kỹ thuật viên          | Mã: HP2_1  | Tên: Nền tảng C#
+   Hệ: [KTV     ] Kỹ thuật viên          | Mã: HP2_2  | Tên: Công nghệ ADO.NET
+   Hệ: [KTV     ] Kỹ thuật viên          | Mã: HP3_1  | Tên: Lập trình Windows Forms
+   Hệ: [KTV     ] Kỹ thuật viên          | Mã: HP3_2  | Tên: Xây dựng ứng dụng Windows Forms
+   Hệ: [KTV     ] Kỹ thuật viên          | Mã: HP4_1  | Tên: Lập trình Web với HTML, CSS và JavaScript
+   Hệ: [KTV     ] Kỹ thuật viên          | Mã: HP4_2  | Tên: Xây dựng ứng dụng Web với ASP.NET
+   Hệ: [KTV     ] Kỹ thuật viên          | Mã: HP5_1  | Tên: Lập trình CSDL SQL Server căn bản
+   Hệ: [KTV     ] Kỹ thuật viên          | Mã: HP5_2  | Tên: Lập trình CSDL SQL Server nâng cao
+   Hệ: [CD      ] Chuyên đề              | Mã: JLCB   | Tên: Joomla cơ bản
+   Hệ: [CD      ] Chuyên đề              | Mã: LINQ   | Tên: Language-Integrated Query
+   Hệ: [CD      ] Chuyên đề              | Mã: DAWEB  | Tên: Đồ án thực tế Web với ASP.NET
+   Hệ: [CD      ] Chuyên đề              | Mã: DAWIN  | Tên: Đồ án thực tế Windows Forms
+   Hệ: [CD      ] Chuyên đề              | Mã: CC++   | Tên: Lập trình hướng đối tượng với C/C++
+   Hệ: [CD      ] Chuyên đề              | Mã: JQUE   | Tên: JQuery
+   Hệ: [CD      ] Chuyên đề              | Mã: XML    | Tên: Công nghệ XML
+   Hệ: [CD      ] Chuyên đề              | Mã: CRYS   | Tên: Crystal Report trong Visual Studio
+   Hệ: [CD      ] Chuyên đề              | Mã: BWEB   | Tên: HTML, CSS và JavaScript
+   Hệ: [QT      ] Chứng chỉ quốc tế      | Mã: (Trống) | Tên: (Trống)
+   Hệ: [(Chưa gán)] (Chưa gán hệ)          | Mã: XYZ    | Tên: Chưa đặt tên môn
+
+--- Câu d: Chỉ liệt kê hệ chưa có môn học VÀ môn học chưa khai báo hệ ---
+   [Hệ chưa có môn    ] Mã: QT     | Tên: Chứng chỉ quốc tế
+   [Môn chưa có hệ    ] Mã: XYZ    | Tên: Chưa đặt tên môn
+
+--- Câu e: 5 môn học đầu tiên có số tiết giảm dần (Hiển thị Tên hệ, Mã môn, Tên môn, Số tiết) ---
+   1. [CC++  ] Lập trình hướng đối tượng với C/C++        | Hệ: Chuyên đề          | 128 tiết
+   2. [JLCB  ] Joomla cơ bản                              | Hệ: Chuyên đề          |  72 tiết
+   3. [HP2_1 ] Nền tảng C#                                | Hệ: Kỹ thuật viên      |  64 tiết
+   4. [HP2_2 ] Công nghệ ADO.NET                          | Hệ: Kỹ thuật viên      |  64 tiết
+   5. [HP3_1 ] Lập trình Windows Forms                    | Hệ: Kỹ thuật viên      |  64 tiết
+
+--- Câu f: Tổng số môn học của mỗi hệ (GroupJoin) ---
+   Mã hệ: KTV  | Tên hệ: Kỹ thuật viên        | Tổng số môn: 8
+   Mã hệ: CD   | Tên hệ: Chuyên đề            | Tổng số môn: 9
+   Mã hệ: QT   | Tên hệ: Chứng chỉ quốc tế    | Tổng số môn: 0
+
+--- Câu g: Số lượng loại Số tiết khác nhau trong danh sách môn học ---
+-> Các mức số tiết phân biệt: [0, 22, 32, 40, 64, 72, 128]
+-> Tổng số loại số tiết      : 7
+
+--- Câu h: Môn học đầu tiên có tên bắt đầu bằng 'Lập trình' ---
+-> Tìm thấy môn: [HP3_1 ] Lập trình Windows Forms                    | Hệ: KTV  | Số tiết:  64
+
+--- Câu i: Liệt kê các môn theo từng hệ, đánh số thứ tự trong mỗi nhóm ---
+
+  === HỆ: KTV ===
+      1. [HP2_1 ] Nền tảng C#                                | Hệ: KTV  | Số tiết:  64
+      2. [HP2_2 ] Công nghệ ADO.NET                          | Hệ: KTV  | Số tiết:  64
+      3. [HP3_1 ] Lập trình Windows Forms                    | Hệ: KTV  | Số tiết:  64
+      4. [HP3_2 ] Xây dựng ứng dụng Windows Forms            | Hệ: KTV  | Số tiết:  64
+      5. [HP4_1 ] Lập trình Web với HTML, CSS và JavaScript  | Hệ: KTV  | Số tiết:  64
+      6. [HP4_2 ] Xây dựng ứng dụng Web với ASP.NET          | Hệ: KTV  | Số tiết:  64
+      7. [HP5_1 ] Lập trình CSDL SQL Server căn bản          | Hệ: KTV  | Số tiết:  64
+      8. [HP5_2 ] Lập trình CSDL SQL Server nâng cao         | Hệ: KTV  | Số tiết:  64
+
+  === HỆ: CD ===
+      1. [JLCB  ] Joomla cơ bản                              | Hệ: CD   | Số tiết:  72
+      2. [LINQ  ] Language-Integrated Query                  | Hệ: CD   | Số tiết:  64
+      3. [DAWEB ] Đồ án thực tế Web với ASP.NET              | Hệ: CD   | Số tiết:  40
+      4. [DAWIN ] Đồ án thực tế Windows Forms                | Hệ: CD   | Số tiết:  40
+      5. [CC++  ] Lập trình hướng đối tượng với C/C++        | Hệ: CD   | Số tiết: 128
+      6. [JQUE  ] JQuery                                     | Hệ: CD   | Số tiết:  22
+      7. [XML   ] Công nghệ XML                              | Hệ: CD   | Số tiết:  32
+      8. [CRYS  ] Crystal Report trong Visual Studio         | Hệ: CD   | Số tiết:  32
+      9. [BWEB  ] HTML, CSS và JavaScript                    | Hệ: CD   | Số tiết:  32
+
+  === HỆ: Chưa gán hệ ===
+      1. [XYZ   ] Chưa đặt tên môn                           | Hệ: N/A  | Số tiết:   0
+
+================================================================================
+              HOÀN THÀNH TẤT CẢ CÁC BÀI TẬP THỰC HÀNH LINQ                      
+================================================================================

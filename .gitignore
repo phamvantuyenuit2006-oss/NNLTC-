@@ -3,7 +3,16 @@
 [Oo]bj/
 .vs/
 *.user
+*.userosscache
+*.sln.docstates
 *.suo
 [Dd]ebug/
 [Rr]elease/
 TestResults/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.log
+.DS_Store
+Thumbs.db
