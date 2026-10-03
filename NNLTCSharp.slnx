@@ -20,4 +20,8 @@
   <Folder Name="/Buoi03_LINQCoBan/">
     <Project Path="Buoi03_LINQCoBan/BaiThucHanhLINQ/BaiThucHanhLINQ.csproj" />
   </Folder>
+  <Folder Name="/Buoi04_WinFormBasic2/">
+    <Project Path="Buoi04_WinFormBasic2/Buoi04_WinFormBasic2.Tests/Buoi04_WinFormBasic2.Tests.csproj" />
+    <Project Path="Buoi04_WinFormBasic2/Buoi04_WinFormBasic2/Buoi04_WinFormBasic2.csproj" />
+  </Folder>
 </Solution>

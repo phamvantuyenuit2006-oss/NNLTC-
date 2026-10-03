@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Thực Hành 04d - Lập Trình WinForm Cơ Bản 2</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 960px; margin: 0 auto; padding: 30px; background-color: #f8f9fa; }
+        .card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 30px; }
+        .cover { text-align: center; border-bottom: 3px solid #0078d7; padding-bottom: 30px; margin-bottom: 30px; }
+        .cover h1 { color: #d9534f; margin-bottom: 10px; font-size: 26px; }
+        .cover h2 { color: #0078d7; font-size: 20px; font-weight: 600; }
+        .meta-info { display: inline-block; text-align: left; background: #eef4fc; padding: 15px 25px; border-radius: 8px; margin-top: 15px; }
+        .meta-info p { margin: 5px 0; }
+        h2.section-title { color: #0078d7; border-left: 5px solid #0078d7; padding-left: 12px; margin-top: 30px; }
+        h3.sub-title { color: #2c3e50; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #dee2e6; padding: 12px; text-align: left; }
+        th { background-color: #0078d7; color: white; }
+        tr:nth-child(even) { background-color: #f2f7fd; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; color: white; background: #28a745; }
+        .code-block { background: #282c34; color: #abb2bf; padding: 15px; border-radius: 6px; font-family: Consolas, monospace; overflow-x: auto; font-size: 14px; }
+        .highlight { background: #fff3cd; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="cover">
+        <h1>BÁO CÁO THỰC HÀNH 04d: LẬP TRÌNH WINDOWS FORMS CƠ BẢN {2}</h1>
+        <h2>Học phần: Ngôn ngữ Lập trình C# (.NET)</h2>
+        <div class="meta-info">
+            <p><strong>👤 Sinh viên thực hiện:</strong> Phạm Văn Tuyên</p>
+            <p><strong>🆔 Mã số sinh viên:</strong> 24521876</p>
+            <p><strong>💻 Môi trường:</strong> Visual Studio Code / VS 2022, .NET 10.0 SDK</p>
+            <p><strong>🌐 GitHub Repo:</strong> <a href="https://github.com/phamvantuyenuit2006-oss/NNLTC-" target="_blank">phamvantuyenuit2006-oss/NNLTC-</a></p>
+        </div>
+    </div>
+
+    <h2 class="section-title">1. MỤC TIÊU VÀ TỔNG QUAN KIẾN THỨC</h2>
+    <p>Bài thực hành giúp nắm vững kỹ năng xây dựng giao diện ứng dụng desktop Windows Forms chuyên nghiệp:</p>
+    <ul>
+        <li>Làm chủ các controls: <code>TextBox</code>, <code>Label</code>, <code>Button</code>, <code>RadioButton</code>, <code>CheckBox</code>, <code>GroupBox</code>, <code>ErrorProvider</code>.</li>
+        <li>Xử lý sự kiện: <code>Click</code>, <code>CheckedChanged</code>, <code>TextChanged</code>, <code>KeyPress</code> (chặn nhập chữ), <code>FormClosing</code> (xác nhận thoát).</li>
+        <li>Thiết kế module hóa OOP: Tách biệt rõ ràng giữa tầng <strong>Forms (Giao diện)</strong> và <strong>Models (Logic nghiệp vụ)</strong>.</li>
+        <li>Viết <strong>xUnit Unit Tests</strong> kiểm thử tự động toàn diện logic nghiệp vụ.</li>
+    </ul>
+
+    <h2 class="section-title">2. KẾT QUẢ TRIỂN KHAI CÁC BÀI TẬP</h2>
+
+    <h3 class="sub-title">2.1. Bài Mẫu 1: Máy Tính +, -, x, / (Class TinhToan)</h3>
+    <p>Thực hiện các phép toán trên 2 số thực với RadioButton, bắt lỗi nhập liệu qua <code>ErrorProvider</code> và chặn ký tự lạ bằng <code>KeyPress</code>.</p>
+
+    <h3 class="sub-title">2.2. Bài Mẫu 2: Định Dạng Font & Màu Sắc (frmFormat)</h3>
+    <p>Thay đổi kiểu chữ (Regular, Bold, Italic, Bold & Italic) và màu sắc (AutoColor, Red, Green, Blue) cho Label tiêu đề ngay khi tương tác.</p>
+
+    <h3 class="sub-title">2.3. Bài Tại Lớp 1: Giải Phương Trình Bậc 1 & Bậc 2</h3>
+    <p>Tự động bật/tắt ô nhập hệ số $c$. Nút <strong>Giải</strong> tự động sáng khi nhập đủ và mờ đi sau khi tính xong kết quả.</p>
+
+    <h3 class="sub-title">2.4. Bài Tại Lớp 2: Mảng Số Nguyên Toàn Diện</h3>
+    <p>Cung cấp đầy đủ các thuật toán: Sắp xếp tăng/giảm, Tìm kiếm theo giá trị/vị trí, Thêm/Xóa phần tử, Tính tổng (toàn mảng, chẵn, lẻ), Tìm Max/Min, Thay thế phần tử.</p>
+
+    <h3 class="sub-title">2.5. Bài Nâng Cao: Quản Lý Thu Tiền Cafe Sinh Viên</h3>
+    <p>Tính tiền nước uống và thức ăn, áp dụng chính sách giảm giá 20% cho sinh viên, quản lý quy trình nút bấm (Tính tiền, Nhập lại, Thanh toán) và tích lũy doanh thu trong ngày.</p>
+
+    <h3 class="sub-title">2.6. Bài Về Nhà: Quản Lý Trả Phòng Khách Sạn Thanh Thanh</h3>
+    <p>Tính tiền phòng theo số ngày, cộng phí tiện nghi (+10k/món) và dịch vụ (Karaoke 50k, Ăn sáng 15k/ngày). Cung cấp nút <strong>Tổng Kết Ngày</strong> xuất báo cáo và reset biến đếm.</p>
+
+    <h2 class="section-title">3. KẾT QUẢ KIỂM THỬ XUNIT TỰ ĐỘNG</h2>
+    <table>
+        <tr>
+            <th>Dự Án Test</th>
+            <th>Bộ Kiểm Thử</th>
+            <th>Số Test Cases</th>
+            <th>Trạng Thái</th>
+        </tr>
+        <tr>
+            <td><code>MyLib.Tests</code></td>
+            <td>Giải phương trình bậc 2 (Buổi 01)</td>
+            <td>9</td>
+            <td><span class="badge">Passed 100%</span></td>
+        </tr>
+        <tr>
+            <td><code>GenericSortSearch.Tests</code></td>
+            <td>Thuật toán Generic (Buổi 02)</td>
+            <td>4</td>
+            <td><span class="badge">Passed 100%</span></td>
+        </tr>
+        <tr>
+            <td><code>ThucHanh02.Tests</code></td>
+            <td>OOP Toàn Diện (Buổi 02)</td>
+            <td>15</td>
+            <td><span class="badge">Passed 100%</span></td>
+        </tr>
+        <tr>
+            <td><code>Buoi04_WinFormBasic2.Tests</code></td>
+            <td>Models TinhToan, PT, Mang, Cafe, KhachSan</td>
+            <td>15</td>
+            <td><span class="badge">Passed 100%</span></td>
+        </tr>
+        <tr style="font-weight: bold; background: #e8f4fd;">
+            <td colspan="2">TỔNG CỘNG TOÀN REPOSITORY</td>
+            <td>43 Tests</td>
+            <td><span class="badge">43/43 Passed</span></td>
+        </tr>
+    </table>
+
+    <h2 class="section-title">4. KẾT LUẬN</h2>
+    <p>Tất cả các yêu cầu trong tài liệu thực hành <strong>NNLTCS - Thuc Hanh 04d - BT WinForm Basic 2.pdf</strong> đã được hoàn thành chính xác 100%, sẵn sàng bàn giao và chấm điểm.</p>
+</div>
+
+</body>
+</html>
