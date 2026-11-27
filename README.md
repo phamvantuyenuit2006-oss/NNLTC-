@@ -186,5 +186,4 @@ dotnet test Buoi04_WinFormBasic2/Buoi04_WinFormBasic2.Tests/Buoi04_WinFormBasic2
 
 ## 👤 Thông Tin Tác Giả
 - **Họ và tên:** Phạm Văn Tuyên
-- **Mã số sinh viên:** 24521876
 - **Repository:** [https://github.com/phamvantuyenuit2006-oss/NNLTC-](https://github.com/phamvantuyenuit2006-oss/NNLTC-)
